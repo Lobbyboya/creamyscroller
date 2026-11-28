@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Renan Leitão
+
 using System.Runtime.InteropServices;
 using static Creamyscroller.Native;
 

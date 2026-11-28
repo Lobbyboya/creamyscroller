@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Creamyscroller — instalador para Linux (CachyOS/Arch em primeiro lugar; funciona em distros com systemd).
 #
 #   ./install.sh                 instala (usa o binário ao lado, compila do código ou baixa a última release)

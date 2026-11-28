@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Remove o Creamyscroller instalado pelo install.sh. A configuração em ~/.config/creamyscroller é mantida
 # (apague-a à mão se quiser) — passe --purge para removê-la também.
 set -euo pipefail

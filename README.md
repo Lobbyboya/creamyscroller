@@ -13,7 +13,7 @@
   <a href="https://github.com/Lobbyboya/creamyscroller/actions/workflows/ci.yml"><img src="https://github.com/Lobbyboya/creamyscroller/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Lobbyboya/creamyscroller/releases/latest"><img src="https://img.shields.io/github/v/release/Lobbyboya/creamyscroller?label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-green" alt="MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
 </p>
 
 ---
@@ -133,4 +133,11 @@ packaging/                   PKGBUILD, regra udev, serviço systemd
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Renan Leitão. Projeto independente, escrito do zero, sem relação com outros produtos de rolagem suave.
+Copyright © 2026 Renan Leitão.
+
+O Creamyscroller é **software livre**: você pode redistribuí-lo e/ou modificá-lo sob os termos da
+[GNU General Public License](LICENSE), versão 3 ou (a seu critério) qualquer versão posterior.
+Qualquer versão modificada que for distribuída também precisa ter o código-fonte aberto sob a GPL,
+para que a rolagem suave continue livre para todos.
+
+Projeto independente, escrito do zero, sem relação com outros produtos de rolagem suave.

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Renan Leitão
+
 using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -36,7 +39,7 @@ internal static class Cli
                 "disable" => SetEnabled(configPath, false),
                 "toggle" => SetEnabled(configPath, null),
                 "status" => Status(configPath),
-                "version" or "--version" => Print($"creamyscroller {Version}"),
+                "version" or "--version" => Print($"creamyscroller {Version}\n{License}"),
                 _ => Help(),
             };
         }
@@ -46,6 +49,10 @@ internal static class Cli
             return 1;
         }
     }
+
+    private const string License =
+        "Copyright (C) 2026 Renan Leitão. Software livre sob a GNU GPL v3 ou posterior, SEM QUALQUER GARANTIA.\n" +
+        "Código-fonte: https://github.com/Lobbyboya/creamyscroller";
 
     private static int Print(string s)
     {
@@ -69,6 +76,8 @@ internal static class Cli
           version
 
         Configuração: {ConfigStore.DefaultPath}
+
+        {License}
         O daemon recarrega o arquivo automaticamente quando ele muda.
         """);
 

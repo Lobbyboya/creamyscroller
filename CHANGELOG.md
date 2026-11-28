@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] - 2026-11-28
+
+### Licença
+- O projeto passa a ser distribuído sob a **GNU GPL v3 ou posterior** (antes: MIT), para garantir que o
+  Creamyscroller e qualquer derivado continuem software livre.
+- Avisos legais da GPL na interface do Windows (aba Sistema) e no `creamyscroller --help`/`version` do Linux.
+- Cabeçalhos SPDX em todos os arquivos de código.
+
 ## [1.0.0] - 2026-11-28
 
 Primeira versão pública.

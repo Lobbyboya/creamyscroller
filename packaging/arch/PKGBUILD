@@ -5,12 +5,12 @@
 #   CREAMY_GIT_URL="file://$PWD/../.." CREAMY_GIT_REF="branch=main" makepkg -si
 
 pkgname=creamyscroller
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Rolagem suave estilo macOS para Linux (Wayland e X11)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Lobbyboya/creamyscroller"
-license=('MIT')
+license=('GPL-3.0-or-later')
 depends=('glibc' 'gcc-libs' 'systemd')
 makedepends=('dotnet-sdk' 'git')
 optdepends=('libnotify: notificação ao pausar/retomar')

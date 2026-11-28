@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Renan Leitão
+
 namespace Creamyscroller;
 
 /// <summary>All settings, applied live: every change is saved and takes effect immediately.</summary>
@@ -525,6 +528,24 @@ internal sealed class SettingsForm : Form
             Directory.CreateDirectory(SettingsStore.Folder);
             System.Diagnostics.Process.Start("explorer.exe", SettingsStore.Folder);
         };
+
+        Header(t, "Sobre");
+        var version = typeof(SettingsForm).Assembly.GetName().Version?.ToString(3) ?? "";
+        var about = new LinkLabel
+        {
+            AutoSize = true,
+            MaximumSize = new Size(760, 0),
+            Margin = new Padding(3, 0, 3, 8),
+            Text = $"Creamyscroller {version} · Copyright © 2026 Renan Leitão\r\n" +
+                   "Software livre sob a GNU GPL v3 ou posterior, SEM QUALQUER GARANTIA. Você pode usar, estudar, modificar e " +
+                   "redistribuir este programa nos termos da licença.\r\n" +
+                   "Código-fonte: https://github.com/Lobbyboya/creamyscroller",
+        };
+        const string Url = "https://github.com/Lobbyboya/creamyscroller";
+        about.Links.Add(about.Text.IndexOf(Url, StringComparison.Ordinal), Url.Length, Url);
+        about.LinkClicked += (_, e) => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo((string)e.Link!.LinkData!) { UseShellExecute = true });
+        t.Controls.Add(about);
+        t.SetColumnSpan(about, 3);
 
         return page;
     }
