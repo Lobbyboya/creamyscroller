@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  windows:
+    name: Windows — build e testes
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+
+  linux:
+    name: Linux — build, testes e integração com o kernel (uinput)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build tests/Creamyscroller.Tests -c Release
+      - run: dotnet test tests/Creamyscroller.Tests -c Release --no-build
+      - name: Carregar uinput
+        run: |
+          sudo modprobe uinput
+          ls -l /dev/uinput
+      - name: Testes de integração (mouse falso → daemon → mouse virtual)
+        run: |
+          sudo --preserve-env=PATH,DOTNET_ROOT,HOME env CREAMY_INTEGRATION=1 \
+            dotnet test tests/Creamyscroller.Tests -c Release --no-build \
+            --filter "FullyQualifiedName~LinuxIntegrationTests" --logger "console;verbosity=normal"
+      - name: Smoke test do binário publicado
+        run: |
+          dotnet publish src/Creamyscroller.Linux -c Release -r linux-x64 --self-contained true \
+            -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o out
+          ./out/creamyscroller version
+          ./out/creamyscroller preset
+          ./out/creamyscroller set profile.reverseVertical true --config /tmp/c.json
+          ./out/creamyscroller get --config /tmp/c.json | grep -q '"ReverseVertical": true'
+          bash -n install.sh && bash -n uninstall.sh
+
+  cachyos:
+    name: CachyOS — makepkg do PKGBUILD
+    runs-on: ubuntu-latest
+    container: cachyos/cachyos:latest
+    steps:
+      - name: Dependências
+        run: |
+          pacman -Syu --noconfirm --needed base-devel git dotnet-sdk
+          dotnet --version
+      - uses: actions/checkout@v4
+      - name: makepkg (como usuário comum)
+        run: |
+          useradd -m builder
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          cp -r "$GITHUB_WORKSPACE" /home/builder/src
+          chown -R builder /home/builder/src
+          cd /home/builder/src/packaging/arch
+          sudo -u builder env CREAMY_GIT_URL="file:///home/builder/src" CREAMY_GIT_REF="commit=$GITHUB_SHA" makepkg --noconfirm
+          ls -l *.pkg.tar.*
+          pacman -Qip *.pkg.tar.* | head -n 20
+          pacman -Qlp *.pkg.tar.*

@@ -1,0 +1,23 @@
+post_install() {
+  modprobe uinput 2>/dev/null || true
+  udevadm control --reload-rules 2>/dev/null || true
+  udevadm trigger --subsystem-match=input --action=change 2>/dev/null || true
+  udevadm trigger --subsystem-match=misc --sysname-match=uinput --action=change 2>/dev/null || true
+  cat <<'EOF'
+
+  ==> Creamyscroller instalado. Ative para o seu usuário (sem sudo):
+        systemctl --user enable --now creamyscroller
+      Diagnóstico: creamyscroller doctor
+
+EOF
+}
+
+post_upgrade() {
+  post_install
+  echo "  ==> Reinicie o serviço: systemctl --user restart creamyscroller"
+}
+
+post_remove() {
+  udevadm control --reload-rules 2>/dev/null || true
+  echo "  ==> Desative o serviço do usuário: systemctl --user disable --now creamyscroller"
+}

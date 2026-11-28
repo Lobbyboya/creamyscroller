@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <AssemblyName>Creamyscroller</AssemblyName>
+    <RootNamespace>Creamyscroller</RootNamespace>
+    <Description>Rolagem suave estilo macOS para o Windows</Description>
+    <NoWarn>$(NoWarn);WFO5001;WFO5002;WFO1000</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Creamyscroller.Core\Creamyscroller.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,11 @@
+# Creamyscroller — acesso aos dispositivos para o usuário com sessão local ativa (uaccess / systemd-logind).
+# Nada de grupo 'input': a permissão vale só enquanto você está logado no assento físico e some ao sair.
+
+# Criar o mouse virtual
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"
+
+# Ler os mouses (para suavizar a roda)
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", TAG+="uaccess"
+
+# Ler os teclados apenas para saber se Ctrl/Alt/Shift/Super estão pressionados (Ctrl+roda = zoom nativo)
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_KEYBOARD}=="1", TAG+="uaccess"

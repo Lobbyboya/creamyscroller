@@ -1,0 +1,46 @@
+# Maintainer: Renan Leitão
+# Pacote para CachyOS / Arch Linux. Uso:  makepkg -si
+#
+# Para empacotar uma cópia local (ex.: CI ou desenvolvimento):
+#   CREAMY_GIT_URL="file://$PWD/../.." CREAMY_GIT_REF="branch=main" makepkg -si
+
+pkgname=creamyscroller
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Rolagem suave estilo macOS para Linux (Wayland e X11)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Lobbyboya/creamyscroller"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'systemd')
+makedepends=('dotnet-sdk' 'git')
+optdepends=('libnotify: notificação ao pausar/retomar')
+install=creamyscroller.install
+options=('!strip' '!debug')
+source=("$pkgname::git+${CREAMY_GIT_URL:-$url.git}#${CREAMY_GIT_REF:-tag=v$pkgver}")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname"
+  local rid=linux-x64
+  [[ $CARCH == aarch64 ]] && rid=linux-arm64
+  export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+  dotnet publish src/Creamyscroller.Linux -c Release -r "$rid" --self-contained true \
+    -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o out
+}
+
+check() {
+  cd "$pkgname"
+  ./out/creamyscroller version
+}
+
+package() {
+  cd "$pkgname"
+  install -Dm755 out/creamyscroller "$pkgdir/usr/bin/creamyscroller"
+  install -Dm644 packaging/linux/60-creamyscroller.rules "$pkgdir/usr/lib/udev/rules.d/60-creamyscroller.rules"
+  install -Dm644 packaging/linux/creamyscroller-modules.conf "$pkgdir/usr/lib/modules-load.d/creamyscroller.conf"
+  sed 's|%h/.local/bin/creamyscroller|/usr/bin/creamyscroller|' packaging/linux/creamyscroller.service \
+    | install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/creamyscroller.service"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 docs/linux.md "$pkgdir/usr/share/doc/$pkgname/linux.md"
+}

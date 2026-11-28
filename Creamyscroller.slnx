@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Creamyscroller.Core/Creamyscroller.Core.csproj" />
+    <Project Path="src/Creamyscroller.Linux/Creamyscroller.Linux.csproj" />
+    <Project Path="src/Creamyscroller.Windows/Creamyscroller.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Creamyscroller.Tests/Creamyscroller.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,16 @@
+[Unit]
+Description=Creamyscroller - rolagem suave estilo macOS
+Documentation=https://github.com/Lobbyboya/creamyscroller
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/creamyscroller run
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2
+# The daemon releases the real mouse on exit; give it time to do so cleanly.
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

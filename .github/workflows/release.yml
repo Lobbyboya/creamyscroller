@@ -1,0 +1,87 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: 1
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.rid }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [linux-x64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publicar
+        run: |
+          dotnet publish src/Creamyscroller.Linux -c Release -r ${{ matrix.rid }} --self-contained true \
+            -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o out
+      - name: Empacotar
+        run: |
+          d=creamyscroller-${{ matrix.rid }}
+          mkdir "$d"
+          cp out/creamyscroller install.sh uninstall.sh README.md LICENSE "$d/"
+          cp packaging/linux/* "$d/"
+          cp docs/linux.md "$d/LINUX.md"
+          chmod +x "$d/creamyscroller" "$d/install.sh" "$d/uninstall.sh"
+          tar -czf "$d.tar.gz" "$d"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creamyscroller-${{ matrix.rid }}
+          path: creamyscroller-${{ matrix.rid }}.tar.gz
+
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publicar
+        run: >
+          dotnet publish src/Creamyscroller.Windows -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=none -o out
+      - name: Empacotar
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory creamyscroller-windows-x64 | Out-Null
+          Copy-Item out/Creamyscroller.exe, README.md, LICENSE, docs/windows.md creamyscroller-windows-x64/
+          Compress-Archive creamyscroller-windows-x64/* creamyscroller-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creamyscroller-windows-x64
+          path: creamyscroller-windows-x64.zip
+
+  publish:
+    name: Publicar release
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Criar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk "/^## \\[${GITHUB_REF_NAME#v}\\]/{flag=1;next}/^## \\[/{flag=0}flag" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Creamyscroller $GITHUB_REF_NAME" --notes "${notes:-Veja o CHANGELOG.md}"
