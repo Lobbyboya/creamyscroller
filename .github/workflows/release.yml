@@ -20,8 +20,8 @@ jobs:
       matrix:
         rid: [linux-x64, linux-arm64]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - name: Publicar
@@ -37,7 +37,7 @@ jobs:
           cp docs/linux.md "$d/LINUX.md"
           chmod +x "$d/creamyscroller" "$d/install.sh" "$d/uninstall.sh"
           tar -czf "$d.tar.gz" "$d"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: creamyscroller-${{ matrix.rid }}
           path: creamyscroller-${{ matrix.rid }}.tar.gz
@@ -46,8 +46,8 @@ jobs:
     name: Windows x64
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - name: Publicar
@@ -61,7 +61,7 @@ jobs:
           New-Item -ItemType Directory creamyscroller-windows-x64 | Out-Null
           Copy-Item out/Creamyscroller.exe, README.md, LICENSE, docs/windows.md creamyscroller-windows-x64/
           Compress-Archive creamyscroller-windows-x64/* creamyscroller-windows-x64.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: creamyscroller-windows-x64
           path: creamyscroller-windows-x64.zip
@@ -72,8 +72,8 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
         with:
           path: dist
           merge-multiple: true

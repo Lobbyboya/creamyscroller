@@ -15,8 +15,8 @@ jobs:
     name: Windows — build e testes
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - run: dotnet build -c Release
@@ -26,8 +26,8 @@ jobs:
     name: Linux — build, testes e integração com o kernel (uinput)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - run: dotnet build tests/Creamyscroller.Tests -c Release
@@ -60,7 +60,7 @@ jobs:
         run: |
           pacman -Syu --noconfirm --needed base-devel git dotnet-sdk
           dotnet --version
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: makepkg (como usuário comum)
         run: |
           useradd -m builder
