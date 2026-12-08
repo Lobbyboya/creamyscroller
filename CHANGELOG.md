@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-08
+
+### Linux
+- Corrige a permissão de leitura de mouses e teclados: a regra udev rodava antes de o udev identificar os
+  dispositivos. Ela agora se chama `70-creamyscroller.rules`.
+
 ## [1.0.1] - 2026-11-28
 
 ### Licença

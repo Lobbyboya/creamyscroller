@@ -5,7 +5,7 @@
 #   CREAMY_GIT_URL="file://$PWD/../.." CREAMY_GIT_REF="branch=main" makepkg -si
 
 pkgname=creamyscroller
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Rolagem suave estilo macOS para Linux (Wayland e X11)"
 arch=('x86_64' 'aarch64')
@@ -36,7 +36,7 @@ check() {
 package() {
   cd "$pkgname"
   install -Dm755 out/creamyscroller "$pkgdir/usr/bin/creamyscroller"
-  install -Dm644 packaging/linux/60-creamyscroller.rules "$pkgdir/usr/lib/udev/rules.d/60-creamyscroller.rules"
+  install -Dm644 packaging/linux/70-creamyscroller.rules "$pkgdir/usr/lib/udev/rules.d/70-creamyscroller.rules"
   install -Dm644 packaging/linux/creamyscroller-modules.conf "$pkgdir/usr/lib/modules-load.d/creamyscroller.conf"
   sed 's|%h/.local/bin/creamyscroller|/usr/bin/creamyscroller|' packaging/linux/creamyscroller.service \
     | install -Dm644 /dev/stdin "$pkgdir/usr/lib/systemd/user/creamyscroller.service"

@@ -1,6 +1,9 @@
 # Creamyscroller — acesso aos dispositivos para o usuário com sessão local ativa (uaccess / systemd-logind).
 # Nada de grupo 'input': a permissão vale só enquanto você está logado no assento físico e some ao sair.
 
+# O número 70 importa: a regra precisa rodar depois do 60-input-id.rules (que define ID_INPUT_*)
+# e antes do 73-seat-late.rules (que aplica o uaccess).
+
 # Criar o mouse virtual
 KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"
 

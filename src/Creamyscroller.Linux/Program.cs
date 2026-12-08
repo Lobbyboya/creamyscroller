@@ -150,7 +150,7 @@ internal static class Cli
         if (uinputFd >= 0) LibC.close(uinputFd);
         Check(uinputFd >= 0, "/dev/uinput gravável", "sem permissão em /dev/uinput — rode o install.sh (regra udev) ou: sudo udevadm trigger");
 
-        Check(File.Exists("/etc/udev/rules.d/60-creamyscroller.rules") || File.Exists("/usr/lib/udev/rules.d/60-creamyscroller.rules"),
+        Check(File.Exists("/etc/udev/rules.d/70-creamyscroller.rules") || File.Exists("/usr/lib/udev/rules.d/70-creamyscroller.rules"),
             "regra udev instalada", "regra udev ausente — rode o install.sh ou instale o pacote");
 
         var readable = EvdevDevice.EventNodes().Count(p => { using var d = EvdevDevice.Open(p, out _); return d != null; });

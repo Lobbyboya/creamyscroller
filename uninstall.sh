@@ -12,7 +12,7 @@ systemctl --user disable --now creamyscroller 2>/dev/null || true
 rm -f "$UNIT_DIR/creamyscroller.service" "$BIN_DIR/creamyscroller"
 systemctl --user daemon-reload || true
 
-sudo rm -f /etc/udev/rules.d/60-creamyscroller.rules /etc/modules-load.d/creamyscroller.conf
+sudo rm -f /etc/udev/rules.d/{60,70}-creamyscroller.rules /etc/modules-load.d/creamyscroller.conf
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=input --action=change
 

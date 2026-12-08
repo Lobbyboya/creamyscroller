@@ -89,7 +89,9 @@ say "Instalando em $BIN_DIR/creamyscroller"
 install -Dm755 "$TMP/creamyscroller" "$BIN_DIR/creamyscroller"
 
 say "Configurando o sistema (pede sudo): regra udev + módulo uinput"
-sudo install -Dm644 "$(find_asset 60-creamyscroller.rules)" /etc/udev/rules.d/60-creamyscroller.rules
+# até a 1.0.1 a regra se chamava 60-* e rodava antes de o udev identificar mouses e teclados
+sudo rm -f /etc/udev/rules.d/60-creamyscroller.rules
+sudo install -Dm644 "$(find_asset 70-creamyscroller.rules)" /etc/udev/rules.d/70-creamyscroller.rules
 sudo install -Dm644 "$(find_asset creamyscroller-modules.conf)" /etc/modules-load.d/creamyscroller.conf
 sudo modprobe uinput
 sudo udevadm control --reload-rules

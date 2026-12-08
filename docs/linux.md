@@ -33,7 +33,7 @@ O pacote instala:
 | Arquivo | Para quê |
 |---|---|
 | `/usr/bin/creamyscroller` | o programa (binário único, já inclui o runtime .NET) |
-| `/usr/lib/udev/rules.d/60-creamyscroller.rules` | permissão via `uaccess` para o usuário da sessão ativa |
+| `/usr/lib/udev/rules.d/70-creamyscroller.rules` | permissão via `uaccess` para o usuário da sessão ativa |
 | `/usr/lib/modules-load.d/creamyscroller.conf` | carrega o módulo `uinput` no boot |
 | `/usr/lib/systemd/user/creamyscroller.service` | serviço do usuário |
 
