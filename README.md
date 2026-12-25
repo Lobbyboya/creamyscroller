@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/assets/logo.svg" width="112" alt="Creamyscroller">
-</p>
+<img src="docs/assets/banner.svg" width="100%" alt="Creamyscroller: smooth scrolling for a regular mouse. Windows and Linux.">
 
 <h1 align="center">Creamyscroller</h1>
 
