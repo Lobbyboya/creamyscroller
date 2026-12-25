@@ -5,52 +5,55 @@
 <h1 align="center">Creamyscroller</h1>
 
 <p align="center">
-  Rolagem suave, com inércia e aceleração no estilo macOS, para <b>Windows</b> e <b>Linux</b>.<br>
-  Feito para monitores de alta taxa de atualização: anima no ritmo de cada monitor (144, 165, 180, 240 Hz…).
+  Smooth scrolling with macOS-style inertia and acceleration, for <b>Windows</b> and <b>Linux</b>.<br>
+  Made for high refresh rate monitors: it animates at each monitor's own rate (144, 165, 180, 240 Hz…).
 </p>
 
 <p align="center">
   <a href="https://github.com/Lobbyboya/creamyscroller/actions/workflows/ci.yml"><img src="https://github.com/Lobbyboya/creamyscroller/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Lobbyboya/creamyscroller/releases/latest"><img src="https://img.shields.io/github/v/release/Lobbyboya/creamyscroller?label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
 </p>
 
 ---
 
-Uma roda de mouse comum rola em "degraus": cada clique pula ~100 px de uma vez. O Creamyscroller intercepta
-esses cliques e transforma cada um em dezenas de passos pequenos, distribuídos no tempo com uma curva de
-desaceleração. O resultado é a sensação de um trackpad de MacBook com qualquer mouse:
+An ordinary mouse wheel scrolls in steps: each notch jumps ~100 px at once. Creamyscroller intercepts those
+notches and turns each one into dozens of small steps, spread over time along a deceleration curve. The result
+feels like a MacBook trackpad, with any mouse:
 
-- **Resposta imediata**: o conteúdo começa a mover em ~17 ms.
-- **Desaceleração por atrito**: a curva quíntica freia como no macOS e para de forma limpa, sem "rastejo" no final.
-- **Aceleração forte em giros rápidos**: um giro rápido arremessa a página (até ×6), e um giro lento mantém a precisão.
-- **Distância exata**: a soma dos passos é sempre igual à distância configurada, coberta por testes.
+- **Immediate response**: the content starts moving in ~17 ms.
+- **Friction-like deceleration**: the quintic curve slows down as macOS does and stops cleanly, without creeping at the end.
+- **Strong acceleration on fast spins**: a fast spin flings the page (up to ×6), and a slow spin stays precise.
+- **Exact distance**: the steps always add up to the configured distance, which is covered by tests.
 
-## Recursos
+The app itself (the Windows interface, the Linux command-line output and the installer messages) is in Portuguese
+only. These docs quote its labels as they appear on screen, with a translation in parentheses.
+
+## Features
 
 | | Windows | Linux |
 |---|:---:|:---:|
-| Presets (macOS, Suave clássico, Responsivo, Leitura longa) | ✅ | ✅ |
-| 6 curvas de easing, passo, duração e aceleração ajustáveis | ✅ | ✅ |
-| Rolagem "natural" (invertida) vertical e horizontal, cada uma separada | ✅ | ✅ |
-| Animação na taxa do monitor (auto-detectada) | ✅ por monitor | ✅ maior taxa conectada |
-| Ctrl + roda = zoom nativo; Alt/Win(Super) configuráveis | ✅ | ✅ |
-| Teclas ou botões laterais para rolar mais rápido ou mais preciso | ✅ | ✅ |
-| Parar a animação ao clicar | ✅ | ✅ |
-| Não suavizar touchpads e rodas de alta resolução (já são suaves) | ✅ | ✅ |
-| Perfis por aplicativo, lista negra ou branca, desativar em tela cheia | ✅ | — ¹ |
-| Interface gráfica com área de teste e diagnóstico ao vivo | ✅ | CLI + JSON com recarga ao vivo |
-| Atalho global para pausar e retomar | ✅ | via `creamyscroller toggle` |
-| Funciona em Wayland e X11 (KDE, GNOME, Hyprland, Sway…) | — | ✅ |
+| Presets: macOS, Suave clássico (classic smooth), Responsivo (responsive), Leitura longa (long reading) | ✅ | ✅ |
+| 6 easing curves, with adjustable step, duration and acceleration | ✅ | ✅ |
+| "Natural" (reversed) scrolling, set separately for vertical and horizontal | ✅ | ✅ |
+| Animation at the monitor's refresh rate (auto-detected) | ✅ per monitor | ✅ highest connected rate |
+| Ctrl + wheel = native zoom; Alt/Win (Super) configurable | ✅ | ✅ |
+| Keys or side buttons to scroll faster or more precisely | ✅ | ✅ |
+| Stop the animation on click | ✅ | ✅ |
+| Leave touchpads and high-resolution wheels alone (they are already smooth) | ✅ | ✅ |
+| Per-app profiles, blacklist or whitelist, disable in fullscreen | ✅ | — ¹ |
+| Graphical interface with a test area and live diagnostics | ✅ | CLI + JSON with live reload |
+| Global shortcut to pause and resume | ✅ | via `creamyscroller toggle` |
+| Works on Wayland and X11 (KDE, GNOME, Hyprland, Sway…) | — | ✅ |
 
-¹ No Wayland não existe uma forma universal de saber qual janela está sob o cursor.
+¹ Wayland has no universal way to tell which window is under the cursor.
 
-## Instalação
+## Installation
 
-### Linux (CachyOS / Arch e outras com systemd)
+### Linux (CachyOS / Arch and other systemd distros)
 
-**Opção 1: pacote Arch (recomendado no CachyOS)**
+**Option 1: Arch package (recommended on CachyOS)**
 
 ```bash
 git clone https://github.com/Lobbyboya/creamyscroller.git
@@ -59,7 +62,7 @@ makepkg -si
 systemctl --user enable --now creamyscroller
 ```
 
-**Opção 2: script de instalação** (baixa o binário pronto, ou compila se o .NET SDK estiver instalado)
+**Option 2: install script** (downloads the prebuilt binary, or builds it if the .NET SDK is installed)
 
 ```bash
 git clone https://github.com/Lobbyboya/creamyscroller.git
@@ -67,77 +70,77 @@ cd creamyscroller
 ./install.sh
 ```
 
-**Opção 3: release pronta**: baixe `creamyscroller-linux-x64.tar.gz` em
-[Releases](https://github.com/Lobbyboya/creamyscroller/releases/latest), extraia e rode `./install.sh`.
+**Option 3: prebuilt release**: download `creamyscroller-linux-x64.tar.gz` from
+[Releases](https://github.com/Lobbyboya/creamyscroller/releases/latest), extract it and run `./install.sh`.
 
-Depois:
+Then:
 
 ```bash
-creamyscroller doctor        # confere permissões e dispositivos
+creamyscroller doctor        # checks permissions and devices
 creamyscroller status
-creamyscroller preset macos  # ou: classic, responsive, reading
+creamyscroller preset macos  # or: classic, responsive, reading
 ```
 
-Detalhes, configuração e solução de problemas estão em **[docs/linux.md](docs/linux.md)**.
+Details, configuration and troubleshooting are in **[docs/linux.md](docs/linux.md)**.
 
 ### Windows 10/11
 
-Baixe `creamyscroller-windows-x64.zip` em [Releases](https://github.com/Lobbyboya/creamyscroller/releases/latest),
-extraia e abra o `Creamyscroller.exe`. O ícone fica na área de notificação. Veja **[docs/windows.md](docs/windows.md)**.
+Download `creamyscroller-windows-x64.zip` from [Releases](https://github.com/Lobbyboya/creamyscroller/releases/latest),
+extract it and open `Creamyscroller.exe`. The icon sits in the notification area. See **[docs/windows.md](docs/windows.md)**.
 
-## Configuração rápida
+## Quick configuration
 
-| Quero… | Windows | Linux |
+| I want… | Windows | Linux |
 |---|---|---|
-| Sensação de MacBook | aba Rolagem → preset **macOS** | `creamyscroller preset macos` |
-| Rolagem "natural" | ☑ Inverter rolagem vertical | `creamyscroller set profile.reverseVertical true` |
-| Deslize mais longo | Duração da animação ↑ | `creamyscroller set profile.animationTimeMs 750` |
-| Mais precisão | Tamanho do passo ↓ | `creamyscroller set profile.stepSize 80` |
-| Rolar rápido segurando o botão lateral | Comportamento → Tecla de rolagem rápida | `creamyscroller set fastKey MouseSide` |
-| Pausar | Ctrl+Alt+Shift+S ou clique no ícone | `creamyscroller toggle` |
+| A MacBook feel | **Rolagem** (scrolling) tab → **macOS** preset | `creamyscroller preset macos` |
+| "Natural" scrolling | ☑ **Inverter rolagem vertical** (reverse vertical scrolling) | `creamyscroller set profile.reverseVertical true` |
+| A longer glide | **Duração da animação** (animation duration) ↑ | `creamyscroller set profile.animationTimeMs 750` |
+| More precision | **Tamanho do passo** (step size) ↓ | `creamyscroller set profile.stepSize 80` |
+| To scroll fast while holding the side button | **Comportamento** (behavior) → **Tecla de rolagem rápida** (fast scroll key) | `creamyscroller set fastKey MouseSide` |
+| To pause | Ctrl+Alt+Shift+S or click the icon | `creamyscroller toggle` |
 
-Referência completa de opções: **[docs/configuracao.md](docs/configuracao.md)**.
+Full option reference: **[docs/configuration.md](docs/configuration.md)**.
 
-## Como funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    W[Roda do mouse<br/>1 clique = 120] --> I{Interceptação}
-    I -->|Windows: hook WH_MOUSE_LL| A
+    W[Mouse wheel<br/>1 notch = 120] --> I{Interception}
+    I -->|Windows: WH_MOUSE_LL hook| A
     I -->|Linux: evdev grab| A
-    A[ScrollAnimator<br/>impulso + aceleração<br/>+ curva de easing] --> E[Motor na taxa<br/>do monitor]
-    E -->|Windows: SendInput<br/>deltas pequenos| App[Aplicativos]
+    A[ScrollAnimator<br/>impulse + acceleration<br/>+ easing curve] --> E[Engine at the<br/>monitor's rate]
+    E -->|Windows: SendInput<br/>small deltas| App[Applications]
     E -->|Linux: uinput<br/>REL_WHEEL_HI_RES| L[libinput → Wayland/X11] --> App
 ```
 
-Um clique vira ~50 eventos ao longo de ~300 ms, um por quadro do monitor. A arquitetura, a matemática das
-curvas e as medições estão em **[docs/arquitetura.md](docs/arquitetura.md)**.
+One notch becomes ~50 events over ~300 ms, one per monitor frame. The architecture, the math behind the curves
+and the measurements are in **[docs/architecture.md](docs/architecture.md)**.
 
-## Compilar a partir do código
+## Building from source
 
-Requer o [.NET 10 SDK](https://dotnet.microsoft.com/download) (no Arch/CachyOS: `sudo pacman -S dotnet-sdk`).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) (on Arch/CachyOS: `sudo pacman -S dotnet-sdk`).
 
 ```bash
-dotnet test                                   # testes unitários
+dotnet test                                   # unit tests
 dotnet publish src/Creamyscroller.Linux -c Release -r linux-x64 --self-contained -p:PublishSingleFile=true -o out
-dotnet publish src/Creamyscroller.Windows -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o out   # no Windows
+dotnet publish src/Creamyscroller.Windows -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o out   # on Windows
 ```
 
 ```
-src/Creamyscroller.Core      núcleo compartilhado: animação, curvas, perfis, presets
-src/Creamyscroller.Windows   app de bandeja (WinForms)
+src/Creamyscroller.Core      shared core: animation, curves, profiles, presets
+src/Creamyscroller.Windows   tray app (WinForms)
 src/Creamyscroller.Linux     daemon + CLI (evdev/uinput)
-tests/                       testes unitários + integração com o kernel Linux (no CI)
-packaging/                   PKGBUILD, regra udev, serviço systemd
+tests/                       unit tests + integration with the Linux kernel (in CI)
+packaging/                   PKGBUILD, udev rule, systemd service
 ```
 
-## Licença
+## License
 
 Copyright © 2026 Renan Leitão.
 
-O Creamyscroller é **software livre**: você pode redistribuí-lo e/ou modificá-lo sob os termos da
-[GNU General Public License](LICENSE), versão 3 ou (a seu critério) qualquer versão posterior.
-Qualquer versão modificada que for distribuída também precisa ter o código-fonte aberto sob a GPL,
-para que a rolagem suave continue livre para todos.
+Creamyscroller is **free software**: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](LICENSE), either version 3 or (at your option) any later version.
+Any modified version that is distributed must also have its source code open under the GPL,
+so that smooth scrolling stays free for everyone.
 
-Projeto independente, escrito do zero, sem relação com outros produtos de rolagem suave.
+This is an independent project, written from scratch, unrelated to other smooth scrolling products.

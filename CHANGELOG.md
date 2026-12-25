@@ -3,38 +3,38 @@
 ## [1.0.2] - 2026-12-08
 
 ### Linux
-- Corrige a permissão de leitura de mouses e teclados: a regra udev rodava antes de o udev identificar os
-  dispositivos. Ela agora se chama `70-creamyscroller.rules`.
+- Fixes read permission for mice and keyboards: the udev rule ran before udev had identified the devices. It is
+  now called `70-creamyscroller.rules`.
 
 ## [1.0.1] - 2026-11-28
 
-### Licença
-- O projeto passa a ser distribuído sob a **GNU GPL v3 ou posterior** (antes: MIT), para garantir que o
-  Creamyscroller e qualquer derivado continuem software livre.
-- Avisos legais da GPL na interface do Windows (aba Sistema) e no `creamyscroller --help`/`version` do Linux.
-- Cabeçalhos SPDX em todos os arquivos de código.
+### License
+- The project is now distributed under the **GNU GPL v3 or later** (previously MIT), to ensure that
+  Creamyscroller and any derivative remain free software.
+- GPL legal notices in the Windows interface (**Sistema** (system) tab) and in `creamyscroller --help`/`version` on Linux.
+- SPDX headers in all source files.
 
 ## [1.0.0] - 2026-11-28
 
-Primeira versão pública.
+First public release.
 
 ### Windows
-- App de bandeja com hook global de mouse e injeção de rolagem suave.
-- Interface com 5 abas, aplicada ao vivo: presets, perfis por aplicativo, 6 curvas com gráfico, aceleração,
-  inversão, eixo horizontal, teclas de velocidade, lista negra ou branca, tela cheia, atalho global,
-  exportar e importar, área de teste e diagnóstico.
-- Animação na taxa do monitor sob o cursor, com timer de alta resolução (testado a 180 Hz e 144 Hz).
-- Importa automaticamente a configuração da versão anterior (FluidScroll).
+- Tray app with a global mouse hook and smooth scroll injection.
+- Interface with 5 tabs, applied live: presets, per-app profiles, 6 curves with a graph, acceleration,
+  reversal, horizontal axis, speed keys, blacklist or whitelist, fullscreen, global shortcut,
+  export and import, test area and diagnostics.
+- Animation at the refresh rate of the monitor under the cursor, with a high-resolution timer (tested at 180 Hz and 144 Hz).
+- Automatically imports the configuration from the previous version (FluidScroll).
 
 ### Linux
-- Daemon `creamyscroller` (evdev + uinput) para Wayland e X11, com espelho de cada mouse e rolagem
-  `REL_WHEEL_HI_RES`.
+- `creamyscroller` daemon (evdev + uinput) for Wayland and X11, with a mirror of each mouse and
+  `REL_WHEEL_HI_RES` scrolling.
 - CLI: `run`, `status`, `devices`, `doctor`, `preset`, `set`, `get`, `enable`, `disable`, `toggle`.
-- Configuração JSON recarregada ao vivo, detecção da taxa de atualização (hyprctl, kscreen-doctor, wlr-randr,
-  xrandr), compensação do acúmulo do libinput.
-- Permissões via `uaccess` (sem grupo `input`), serviço systemd do usuário, `install.sh` e PKGBUILD para
-  CachyOS e Arch.
+- JSON configuration with live reload, refresh rate detection (hyprctl, kscreen-doctor, wlr-randr,
+  xrandr), compensation for libinput's accumulation.
+- Permissions through `uaccess` (no `input` group), systemd user service, `install.sh` and a PKGBUILD for
+  CachyOS and Arch.
 
-### Núcleo
-- Preset padrão **macOS**: curva quíntica de 600 ms, passo 95, aceleração até ×6.
-- Assentamento no fim do deslize (sem "rastejo" de 1 px em monitores de alta taxa).
+### Core
+- Default **macOS** preset: 600 ms quintic curve, step 95, acceleration up to ×6.
+- Settling at the end of the glide (no 1 px creep on high refresh rate monitors).
